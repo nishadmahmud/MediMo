@@ -31,11 +31,43 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "MediMo — Your Offline Prescription Companion",
+  metadataBase: new URL("https://medimo-app.vercel.app"),
+  title: "MediMo - Your Offline Prescription Companion",
   description:
-    "Scan handwritten prescriptions offline, verify against a Bangladeshi medicine registry, explain in Bangla + English, and run pharmacy counters from live stock.",
+    "Scan handwritten prescriptions offline, verify against a Bangladeshi medicine registry, explain in Bangla and English, and run pharmacy counters from live stock.",
+  keywords: [
+    "MediMo",
+    "offline prescription companion",
+    "Bangladesh pharmacy software",
+    "Bangla medicine guide",
+    "pharmacy POS",
+    "prescription scanner",
+  ],
   icons: {
     icon: "/favicon.svg",
+  },
+  openGraph: {
+    title: "MediMo - Your Offline Prescription Companion",
+    description:
+      "Read clearly. Verified safely. Understood in Bangla. Offline prescription scanning for patients and live-stock counter POS for pharmacies.",
+    type: "website",
+    locale: "en_US",
+    siteName: "MediMo",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "MediMo - Your Offline Prescription Companion",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MediMo - Your Offline Prescription Companion",
+    description:
+      "Read clearly. Verified safely. Understood in Bangla. Offline prescription scanning for patients and live-stock counter POS for pharmacies.",
+    images: ["/og-image.png"],
   },
 };
 
