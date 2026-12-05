@@ -110,13 +110,13 @@ export function PharmacyShell({ children }: { children: React.ReactNode }) {
           </span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-2 hover:text-ink"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-accent hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Landing</span>
+            <span>Back to Landing</span>
           </Link>
           <button
             type="button"
@@ -229,12 +229,22 @@ export function PharmacyShell({ children }: { children: React.ReactNode }) {
               className="fixed inset-0 bg-black/70"
               onClick={() => setMobileMenuOpen(false)}
             />
-            <aside className="relative z-10 flex w-[250px] flex-col justify-between border-r border-line bg-bg-deep p-4">
+            <aside className="relative z-10 flex w-[260px] flex-col justify-between border-r border-line bg-bg-deep p-4">
               <div>
                 <div className="mb-5 flex items-center justify-between">
-                  <span className="font-display text-[15px] font-semibold text-ink">
-                    {SHOP_META.name}
-                  </span>
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-m bg-accent font-display text-[12px] font-bold text-bg">
+                      {SHOP_META.initials}
+                    </div>
+                    <div>
+                      <div className="text-[14px] font-medium text-ink">
+                        {SHOP_META.name}
+                      </div>
+                      <div className="font-mono text-[10px] uppercase text-ink-3">
+                        {SHOP_META.location}
+                      </div>
+                    </div>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
@@ -274,6 +284,14 @@ export function PharmacyShell({ children }: { children: React.ReactNode }) {
                   ))}
                 </nav>
               </div>
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-m border border-accent/40 bg-accent-dim font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-accent"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Back to Landing</span>
+              </Link>
             </aside>
           </div>
         )}
@@ -281,29 +299,29 @@ export function PharmacyShell({ children }: { children: React.ReactNode }) {
         {/* Right workspace */}
         <div className="flex flex-1 flex-col overflow-hidden bg-bg">
           {/* Top toolbar */}
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 md:px-6">
-            <div className="flex items-center gap-3">
+          <header className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line px-4 py-3 md:px-6">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-m border border-line bg-surface text-ink-2 lg:hidden"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-m border border-line bg-surface text-ink-2 lg:hidden"
               >
                 <Menu className="h-4 w-4" />
               </button>
               <Link
                 href="/"
-                className="inline-flex h-8 items-center gap-1.5 rounded-m border border-accent/40 bg-accent-dim px-3 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-accent transition-colors hover:bg-accent hover:text-bg"
+                className="hidden h-8 shrink-0 items-center gap-1.5 rounded-m border border-accent/40 bg-accent-dim px-3 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-accent transition-colors hover:bg-accent hover:text-bg sm:inline-flex"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Landing</span>
               </Link>
-              <h1 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-ink">
+              <h1 className="truncate font-display text-[17px] font-semibold tracking-[-0.02em] text-ink sm:text-[20px]">
                 {VIEW_TITLES[activeView]}
               </h1>
             </div>
 
-            <div className="relative order-3 w-full sm:order-2 sm:w-auto sm:min-w-[280px] md:min-w-[340px]">
+            <div className="relative order-3 w-full sm:order-2 sm:w-auto sm:min-w-[260px] md:min-w-[340px]">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3" />
               <input
                 type="search"
@@ -314,11 +332,11 @@ export function PharmacyShell({ children }: { children: React.ReactNode }) {
               />
             </div>
 
-            <div className="order-2 flex items-center gap-2.5 sm:order-3">
+            <div className="order-2 flex shrink-0 items-center gap-2 sm:order-3 sm:gap-2.5">
               <button
                 type="button"
                 onClick={toggleOffline}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-s border px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
+                className={`inline-flex h-8 items-center gap-1.5 rounded-s border px-2 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors sm:px-2.5 sm:text-[11px] ${
                   isOffline
                     ? "border-warn/40 bg-warn/10 text-warn"
                     : "border-accent/30 bg-accent-dim text-accent"
@@ -330,7 +348,10 @@ export function PharmacyShell({ children }: { children: React.ReactNode }) {
                     isOffline ? "bg-warn" : "bg-accent"
                   }`}
                 />
-                {isOffline ? "OFFLINE · LOCAL" : "ONLINE · SYNCED"}
+                <span className="sm:hidden">{isOffline ? "OFFLINE" : "SYNCED"}</span>
+                <span className="hidden sm:inline">
+                  {isOffline ? "OFFLINE · LOCAL" : "ONLINE · SYNCED"}
+                </span>
               </button>
 
               <button

@@ -5,21 +5,21 @@ export function Hero() {
   return (
     <header
       id="top"
-      className="hero-grid-bg border-b border-line pt-[118px]"
+      className="hero-grid-bg border-b border-line pt-[84px] md:pt-[118px]"
     >
-      <div className="mx-auto max-w-[1240px] px-6">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         {/* Top telemetry bar */}
-        <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-2 border-y border-line py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-2 border-y border-line py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-2 sm:text-[11px]">
           <span>
             <b className="font-medium text-ink">MEDIMO</b> / BANGLADESH EDITION
           </span>
-          <span>OFFLINE PRESCRIPTION COMPANION</span>
-          <span>SYLHET → DHAKA / 23.81°N 90.41°E</span>
+          <span className="hidden md:inline">OFFLINE PRESCRIPTION COMPANION</span>
+          <span className="hidden lg:inline">SYLHET → DHAKA / 23.81°N 90.41°E</span>
           <span className="text-accent">● SYS.OFFLINE READY</span>
         </div>
 
         {/* Giant MEDIMO wordmark */}
-        <h1 className="mt-7 mb-0 select-none font-display text-[clamp(72px,14.5vw,196px)] font-bold uppercase leading-[0.86] tracking-[-0.05em]">
+        <h1 className="mt-7 mb-0 select-none font-display text-[clamp(56px,14.5vw,196px)] font-bold uppercase leading-[0.86] tracking-[-0.05em]">
           Medi<span className="text-outline-mo">Mo</span>
         </h1>
 

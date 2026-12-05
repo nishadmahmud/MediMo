@@ -68,7 +68,69 @@ export function PosView() {
             </span>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile card list (<sm) */}
+          <div className="space-y-2.5 sm:hidden">
+            {INITIAL_RX_LINES.map((line) => {
+              const isSwapLine = line.id === "rx-cetirizine";
+              return (
+                <div
+                  key={line.id}
+                  className="rounded-m border border-line bg-bg-deep p-3 text-[13px]"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="font-medium text-ink">{line.brand}</div>
+                      <div className="font-mono text-[11px] text-ink-2">
+                        {line.dose} × {line.days}d
+                      </div>
+                    </div>
+                    {line.status === "added" && (
+                      <span className="rounded-s border border-accent/30 bg-accent-dim px-2 py-0.5 font-mono text-[10px] text-accent">
+                        Added
+                      </span>
+                    )}
+                    {line.status === "duplicate" && (
+                      <span className="rounded-s border border-danger/30 bg-danger/10 px-2 py-0.5 font-mono text-[10px] text-danger">
+                        Duplicate · held
+                      </span>
+                    )}
+                    {line.status === "low-stock" && (
+                      <span className="rounded-s border border-warn/30 bg-warn/10 px-2 py-0.5 font-mono text-[10px] text-warn">
+                        Low stock
+                      </span>
+                    )}
+                    {isSwapLine && !swapConfirmed && (
+                      <button
+                        type="button"
+                        onClick={confirmSwap}
+                        className="inline-flex items-center gap-1 rounded-s bg-accent px-2 py-1 font-mono text-[10px] font-medium text-bg"
+                      >
+                        <RefreshCw className="h-3 w-3" />
+                        Confirm Cetriz
+                      </button>
+                    )}
+                    {isSwapLine && swapConfirmed && (
+                      <span className="rounded-s border border-danger/30 bg-danger/10 px-2 py-0.5 font-mono text-[10px] text-danger">
+                        Out · swap offered
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1.5 text-[12px] text-ink-3">
+                    {line.stockMatchBrand} ·{" "}
+                    {line.status === "duplicate"
+                      ? "Same generic"
+                      : line.status === "low-stock"
+                      ? "6 left"
+                      : isSwapLine
+                      ? "0 in stock"
+                      : `${line.stockQty} in stock`}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="hidden overflow-x-auto sm:block">
             <table className="w-full border-collapse text-left text-[13px]">
               <thead>
                 <tr className="border-b border-line font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3">
