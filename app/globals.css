@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #101012;
+  --bg-deep: #0B0B0D;
+  --surface: #17181A;
+  --surface-2: #1E1F22;
+  --surface-3: #26272B;
+  --line: #26272B;
+  --line-strong: #2E2F33;
+  --text: #F2F2ED;
+  --text-2: #9C9CA3;
+  --text-3: #6B6B72;
+  --accent: #3ECF8E;
+  --accent-dim: #123526;
+  --warn: #FFB224;
+  --danger: #FF5C5C;
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Static subtle film grain overlay (~3.5% opacity) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero-only 80px architectural grid */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: center top;
+}
+
+.text-outline-mo {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text);
+}
+
+.sec-num-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--text-3);
+}
+
+/* Ruled paper & green sweeping scanline */
+.rx-paper {
+  background: #EDEDE6;
+  color: #17181A;
+  position: relative;
+  overflow: hidden;
+}
+
+.rx-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 27px,
+    rgba(0, 0, 0, 0.05) 28px
+  );
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  0%,
+  100% {
+    transform: translateY(-80px);
+  }
+  50% {
+    transform: translateY(340px);
+  }
+}
+
+.scanline-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 72px;
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(62, 207, 142, 0.28),
+    rgba(62, 207, 142, 0.55)
+  );
+  border-bottom: 2px solid var(--accent);
+  animation: sweep 3.6s ease-in-out infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Marquee strip */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for POS tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scanline-sweep {
+    animation: none;
+    transform: translateY(140px);
+  }
+  .marquee-track {
+    animation: none;
+  }
+}

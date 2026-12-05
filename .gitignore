@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# OS & logs
+.DS_Store
+*.log
+.env*
+
+# Docs, rules, plans & reference packs (keep README.md tracked)
+*.md
+!README.md
+*.pdf
+medimo-coder-pack/
+medimo-app-screens-ios/
+medimo-landing-reference.html
+_landing-cdn.html
+_landing-fetch.html
