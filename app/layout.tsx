@@ -31,10 +31,10 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://medimo-app.vercel.app"),
+  metadataBase: new URL("https://medimo.eurus.studio"),
   title: "MediMo - Your Offline Prescription Companion",
   description:
-    "Scan handwritten prescriptions offline, verify against a Bangladeshi medicine registry, explain in Bangla and English, and run pharmacy counters from live stock.",
+    "Scan handwritten prescriptions offline, verify against a Bangladeshi medicine registry, explain in Bangla, and run pharmacy counters.",
   keywords: [
     "MediMo",
     "offline prescription companion",
@@ -49,13 +49,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MediMo - Your Offline Prescription Companion",
     description:
-      "Read clearly. Verified safely. Understood in Bangla. Offline prescription scanning for patients and live-stock counter POS for pharmacies.",
+      "Read prescriptions offline in Bangla and English. Free for patients, live-stock counter POS for pharmacies.",
+    url: "https://medimo.eurus.studio/",
     type: "website",
     locale: "en_US",
     siteName: "MediMo",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://medimo.eurus.studio/og-image.png",
         width: 1200,
         height: 630,
         alt: "MediMo - Your Offline Prescription Companion",
@@ -66,8 +67,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "MediMo - Your Offline Prescription Companion",
     description:
-      "Read clearly. Verified safely. Understood in Bangla. Offline prescription scanning for patients and live-stock counter POS for pharmacies.",
-    images: ["/og-image.png"],
+      "Read prescriptions offline in Bangla and English. Free for patients, live-stock counter POS for pharmacies.",
+    images: ["https://medimo.eurus.studio/og-image.png"],
   },
 };
 
