@@ -74,7 +74,10 @@ Static export:
 npm run build
 ```
 
-## AI & Third-Party Tools Disclosure (Rulebook §7.2)
+## AI tools and third-party services (Aethermind 7.2 disclosure)
 
-- **UI/Frontend Development Assistance:** AI coding assistants were used to help scaffold Next.js components and Tailwind CSS layout.
+- Patient app visuals in the pitch deck are AI-generated concept renders and are labelled as such in the deck.
+- The pitch video narration is AI text-to-speech audio.
+- AI coding assistance was used while building this frontend prototype.
+- This repository is a static frontend mockup built with HTML, CSS and JavaScript. The live prototype at medimo.eurus.studio is built with Next.js and React.
 - **Icons & Fonts:** `lucide-react`, `Space Grotesk`, `Inter`, `JetBrains Mono`, and `Hind Siliguri` (self-hosted via `next/font/google`).
